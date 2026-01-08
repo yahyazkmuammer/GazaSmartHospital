@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Hospital System</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{asset('website/styles/main.css')}}">
+    <link rel="stylesheet" href="{{asset('website/styles/auth.css')}}">
+
+    <style>
+        /* ستايل active */
+        .nav-link.active {
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+
+                <a href="{{ route('website.index') }}" class="logo">
+                    <div class="logo-icon">🏥</div>
+                    <div class="logo-text">SmartHospital</div>
+                </a>
+
+                <div class="nav-links">
+
+                    <a href="{{ route('website.index') }}" class="nav-link">Home</a>
+
+                    <a href="{{ route('website.index') }}#features" class="nav-link">Features</a>
+
+                    <a href="{{ route('website.index') }}#roles" class="nav-link">For Users</a>
+
+                </div>
+
+                <div class="auth-buttons">
+                    <a href="{{route('website.register')}}" class="btn btn-outline">Register</a>
+                </div>
+
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+
+
+    <!-- LOGIN PAGE CONTENT -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your account</p>
+
+                    <form class="auth-form" id="loginForm">
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox" name="remember">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="{{route('website.register')}}">Create one here</a></p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer></footer>
+
+
+    <!-- MOCK LOGIN REDIRECT -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            window.location.href = 'dashboard-patient.html';
+        });
+    </script>
+
+</body>
+
+</html>
